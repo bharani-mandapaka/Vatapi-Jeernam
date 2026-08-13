@@ -1,0 +1,159 @@
+# Merchant classification rules.
+#
+# Rules are evaluated top to bottom; the first match wins. Order matters:
+# Instamart and Dineout must precede the generic Swiggy rule because their VPAs
+# also contain the string "swiggy".
+#
+# Anything matching no rule is left `unclassified` and surfaced in the report's
+# review list rather than being silently dropped or silently counted as food.
+
+platforms:
+  - name: swiggy_instamart
+    display: Swiggy Instamart
+    category: quick_commerce
+    vpa_patterns: ["swiggyinstamart"]
+    name_patterns: ["swiggy instamart"]
+
+  - name: swiggy_dineout
+    display: Swiggy Dineout
+    category: dine_out
+    vpa_patterns: ["swiggydineout"]
+    name_patterns: ["swiggy dineout"]
+
+  - name: swiggy
+    display: Swiggy
+    category: delivery
+    vpa_patterns: ["swiggy"]
+    name_patterns: ["swiggy"]
+
+  - name: zomato
+    display: Zomato
+    category: delivery
+    vpa_patterns: ["zomato"]
+    name_patterns: ["zomato"]
+
+  - name: district
+    display: District
+    category: dine_out
+    vpa_patterns: ["districtdining", "district.payu"]
+    name_patterns: ["district dining", "district"]
+
+  - name: zepto
+    display: Zepto
+    category: quick_commerce
+    vpa_patterns: ["zepto"]
+    name_patterns: ["zepto"]
+
+  - name: blinkit
+    display: Blinkit
+    category: quick_commerce
+    vpa_patterns: ["blinkit", "grofers"]
+    name_patterns: ["blinkit", "grofers"]
+
+  - name: dunzo
+    display: Dunzo
+    category: quick_commerce
+    vpa_patterns: ["dunzo"]
+    name_patterns: ["dunzo"]
+
+# Keyword heuristics for direct UPI payments to merchants that are not on any
+# platform. These are the local restaurants, tiffin centres and darshinis that
+# no delivery-app API would ever expose.
+direct_restaurant_keywords:
+  - kitchen
+  - tiffin
+  - restaurant
+  - resto
+  - cafe
+  - coffee
+  - tea
+  - bakery
+  - biryani
+  - dosa
+  - idli
+  - foods
+  - food
+  - dhaba
+  - juice
+  - ice cream
+  - creamery
+  - pizza
+  - burger
+  - chai
+  - mess
+  - canteen
+  - sweets
+  - condiments
+  - darshini
+  - bhavan
+  - meals
+  - eatery
+  - kebab
+  - rolls
+  - chaat
+  - brewery
+  - taproom
+  - pub
+
+alcohol_keywords:
+  - liquor
+  - wines
+  - wine store
+  - beer
+  - alcohol
+
+# Explicitly not food. Keeps recurring subscriptions and retail out of the
+# food numbers even when their names contain no obvious signal.
+non_food_keywords:
+  - ikea
+  - rentomojo
+  - apple
+  - google
+  - zee entertainment
+  - netflix
+  - spotify
+  - urbancompany
+  - urban company
+  - amazon
+  - flipkart
+  - cred
+  - irctc
+  - uber
+  - ola
+  - rapido
+  - defmacro
+  - zerodha
+  - groww
+  - insurance
+  - recharge
+  - electricity
+  - petrol
+  - fuel
+  - pharmacy
+  - medical
+  - hospital
+  - salon
+  - airtel
+  - jio
+  - vodafone
+  - ixigo
+  - makemytrip
+  - goibibo
+  - cleartrip
+  - indigo
+  - ford
+  - motors
+  - bike zone
+  - automobile
+  - body works
+  - furniture
+  - decor
+  - hardware
+  - electronics
+  - trading co
+
+# NOTE: "hotel" is deliberately absent from the non-food list. In India a
+# "Hotel <name>" is very often a restaurant, so excluding it would drop real
+# food spend. Person-name UPI payees are likewise left unclassified rather
+# than guessed -- some are local food vendors, some are rent or friends, and
+# only the account holder can tell them apart.

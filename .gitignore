@@ -1,0 +1,28 @@
+# ---------------------------------------------------------------
+# Personal data — MUST NEVER be committed. This repo is public.
+# ---------------------------------------------------------------
+data/
+out/
+*.db
+*.sqlite
+*.sqlite3
+
+# Google credentials / OAuth tokens
+credentials.json
+token.json
+*.pickle
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
